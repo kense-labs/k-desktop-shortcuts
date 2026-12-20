@@ -1,7 +1,7 @@
 namespace desktop_shortcuts;
 
 import std;
-import .internal.core;
+import .internal.desktop_shortcuts_core;
 
 struct ShortcutTable {
     count:    i64    = 0,
@@ -31,7 +31,7 @@ fn register_key(tbl: ShortcutTable&, mods: i64, key_code: i64) -> RegResult {
     if key_code <= 0 || key_code > 255 {
         return RegResult { ok: false, rc: 1, .. };
     }
-    let ch = core::pack_chord(mods, key_code);
+    let ch = desktop_shortcuts_core::pack_chord(mods, key_code);
     for i in 0..tbl.count {
         if tbl.chords[i] == ch {
             return RegResult { ok: false, rc: 2, slot: i, chord: ch };
